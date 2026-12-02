@@ -32,8 +32,9 @@ export default function AboutPage() {
         <li>One practical, cautious way to use AI for revision, planning or an application.</li>
       </ul>
       <p>
-        It is written in plain language. The links go to the official page, so you can check the detail and apply
-        there. Dates and vacancies change. Please re-check before you travel or apply.
+        It is written in plain language, and each note stays on the <Link href="/issues">issues</Link> page. The
+        links go to the official page, so you can check the detail and apply there. Dates and vacancies change. Please
+        re-check before you travel or apply.
       </p>
 
       <h2>Independent, on purpose</h2>

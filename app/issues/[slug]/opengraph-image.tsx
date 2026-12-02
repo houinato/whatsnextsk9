@@ -10,9 +10,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const issue = getIssue(slug);
   const title = issue?.title ?? "What's Next SK9";
-  const summary = issue?.summary ?? "A Friday note for families in SK9.";
-  const detail = summary.length > 150 ? `${summary.slice(0, 149).trimEnd()}…` : summary;
-  const kicker = issue ? formatIssueDate(issue.date) : "Friday note";
+  const preview = issue?.preview ?? "A Friday note for families in SK9.";
+  const detail = preview.length > 150 ? `${preview.slice(0, 149).trimEnd()}…` : preview;
+  const kicker = issue ? `Issue ${issue.number} · ${formatIssueDate(issue.date)}` : "Friday note";
 
   return new ImageResponse(<ShareCard kicker={kicker} title={title} detail={detail} />, { ...size });
 }

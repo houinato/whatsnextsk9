@@ -12,6 +12,9 @@ export const area = "Wilmslow, Handforth, Alderley Edge and Styal";
 export const independenceNote =
   "What's Next SK9 is independent. It is not affiliated with Wilmslow High School, Cheshire East Council, or any college, university or employer, and it is not official careers advice. Check the official pages before you apply.";
 
+/** Shown on the home page and the archive until the first issue file exists. */
+export const firstIssueMessage = "The first issue goes out on Friday 4 December 2026.";
+
 export const owner = {
   name: "Frederic Houinato",
   contactEmail: "houinato@gmail.com",

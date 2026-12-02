@@ -22,23 +22,54 @@ npm run build
 
 The build succeeds when `RESEND_API_KEY` and `RESEND_AUDIENCE_ID` are missing. The sign-up form then shows a friendly message and stores nothing.
 
-## Add a new issue
+## Publish an issue
 
-1. Create a file in `content/issues/` named `YYYY-MM-DD-short-slug.md`. Use the Friday’s date, lowercase letters, and hyphens. Example: `content/issues/2026-11-27-open-days.md`.
-2. Start the file with this frontmatter:
+Publish an issue by committing **one** Markdown file. Do not edit any other file. The home page, `/issues`, the issue page, the sitemap, the RSS feed (`/feed.xml`) and `/llms.txt` all pick the file up on the next build.
+
+Until that folder has an issue file, the home page and `/issues` show: "The first issue goes out on Friday 4 December 2026."
+
+### Path and filename
+
+```text
+content/issues/YYYY-MM-DD.md
+```
+
+- `YYYY-MM-DD` is the date the issue goes out. The first issue is Friday 4 December 2026, so its file is `content/issues/2026-12-04.md`.
+- Use the date only. Do not add a slug or any other words to the filename.
+- The filename date and the frontmatter `date` must be the same day.
+- The public page is `/issues/YYYY-MM-DD` (for example `/issues/2026-12-04`).
+- One file per issue. The archive lists them newest first.
+
+### Frontmatter
+
+Start the file with this frontmatter. Use these field names. Quote `title`, `date` and `preview`. Leave `number` as an integer.
 
 ```yaml
 ---
-title: "What's Next SK9 — 27 November 2026"
-date: "2026-11-27"
-summary: "One or two sentences. This is used on the home page, the archive, the RSS feed and search results."
+title: "What's Next SK9 — 4 December 2026"
+date: "2026-12-04"
+number: 1
+preview: "One or two sentences. This is the preview on the home page, the archive and the RSS feed."
 ---
 ```
 
-3. Write the issue in Markdown under the frontmatter. Keep the links you want readers to follow. Use `##` and `###` headings. Up to five `###` headings are shown as highlights on the home page.
-4. Commit the file. The home page, archive, issue page, sitemap, RSS feed and `/llms.txt` all pick it up. No other file needs editing.
+| Field | Required | What to put |
+| --- | --- | --- |
+| `title` | Yes | The issue title. This is also the email subject line. |
+| `date` | Yes | The issue date as `YYYY-MM-DD`. Quote it so it stays a string. It must match the filename. |
+| `number` | Yes | The issue number, a positive integer. `1` is the first issue. Do not reuse a number. |
+| `preview` | Yes | A short preview for the home page, the archive, search results and the RSS description. |
 
-Quote the date so it stays a `YYYY-MM-DD` string. The filename date and the frontmatter date must match. Keep at least one issue file in the folder. Do not put logos of schools, colleges, councils or employers in an issue.
+### Body
+
+Write the issue in Markdown under the frontmatter.
+
+- Do not repeat the title or the date at the top. The page already shows the title, the issue number, the date, and a note that the details were checked on that date and should be confirmed on the official pages.
+- Use `##` for sections and `###` for individual items. Up to five `###` headings are shown as highlights on the home page.
+- Keep the links readers should follow. Use full `https://` URLs.
+- Do not put logos of schools, colleges, councils or employers in an issue.
+
+Commit that file. No other change is required.
 
 ## Environment variables
 
@@ -60,7 +91,7 @@ The privacy notice names Frederic Houinato as the data controller. Contact and p
 
 - `/` — pitch, sign-up, latest issue, what arrives each Friday
 - `/issues` — archive
-- `/issues/YYYY-MM-DD-slug` — one issue
+- `/issues/YYYY-MM-DD` — one issue, for example `/issues/2026-12-04`
 - `/about` — what the project is
 - `/privacy` — UK GDPR and PECR notice
 - `/feed.xml` — RSS

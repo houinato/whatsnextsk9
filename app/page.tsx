@@ -3,7 +3,7 @@ import Link from "next/link";
 import { IssueCard } from "@/components/issue-card";
 import { SignupForm } from "@/components/signup-form";
 import { getLatestIssue } from "@/lib/issues";
-import { alternatesFor, area, pitch, siteName } from "@/lib/site";
+import { alternatesFor, area, firstIssueMessage, pitch, siteName } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: `${siteName} — Friday notes for families in SK9` },
@@ -51,7 +51,9 @@ export default function HomePage() {
         {latest ? (
           <IssueCard issue={latest} heading="h3" featured />
         ) : (
-          <p className="empty">The first Friday note will appear here.</p>
+          <div className="empty-card">
+            <p>{firstIssueMessage}</p>
+          </div>
         )}
       </section>
 
