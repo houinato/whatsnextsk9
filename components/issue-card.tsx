@@ -15,12 +15,14 @@ export function IssueCard({
   return (
     <article className={featured ? "issue-card featured" : "issue-card"}>
       <p className="kicker">
+        Issue {issue.number}
+        {" · "}
         <time dateTime={issue.date}>{formatIssueDate(issue.date)}</time>
       </p>
       <Title>
         <Link href={`/issues/${issue.slug}`}>{issue.title}</Link>
       </Title>
-      <p>{issue.summary}</p>
+      <p>{issue.preview}</p>
       {featured && issue.highlights.length > 0 ? (
         <>
           <p className="highlights-label">In this note</p>

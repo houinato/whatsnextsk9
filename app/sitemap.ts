@@ -9,13 +9,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: absoluteUrl("/"),
-      lastModified: latest,
+      ...(latest ? { lastModified: latest } : {}),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: absoluteUrl("/issues"),
-      lastModified: latest,
+      ...(latest ? { lastModified: latest } : {}),
       changeFrequency: "weekly",
       priority: 0.8,
     },

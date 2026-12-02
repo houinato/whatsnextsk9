@@ -11,6 +11,11 @@ const components: Components = {
       </a>
     );
   },
+  table: ({ children }) => (
+    <div className="table-wrap">
+      <table>{children}</table>
+    </div>
+  ),
 };
 
 export function IssueBody({ markdown }: { markdown: string }) {

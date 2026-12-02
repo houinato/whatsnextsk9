@@ -1,12 +1,12 @@
 import { formatIssueDate, getIssues } from "@/lib/issues";
-import { absoluteUrl, area, independenceNote, owner, pitch, siteName } from "@/lib/site";
+import { absoluteUrl, area, firstIssueMessage, independenceNote, owner, pitch, siteName } from "@/lib/site";
 
 export function GET() {
   const issues = getIssues();
   const issueLines = issues
     .map(
       (issue) =>
-        `- [${issue.title}](${absoluteUrl(`/issues/${issue.slug}`)}): ${formatIssueDate(issue.date)}. ${issue.summary}`,
+        `- [${issue.title}](${absoluteUrl(`/issues/${issue.slug}`)}): Issue ${issue.number}, ${formatIssueDate(issue.date)}. ${issue.preview}`,
     )
     .join("\n");
 
@@ -36,7 +36,7 @@ The notes are written in British English. Links in each issue point at the offic
 
 ## Issues
 
-${issueLines || "- No issues have been published yet."}
+${issueLines || `- ${firstIssueMessage}`}
 
 ## Sign-up
 

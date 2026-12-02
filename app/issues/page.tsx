@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { IssueCard } from "@/components/issue-card";
 import { getIssues } from "@/lib/issues";
-import { alternatesFor, siteName } from "@/lib/site";
+import { alternatesFor, firstIssueMessage, siteName } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Past issues",
+  title: "Issues",
   description: `Every Friday note from ${siteName}, for families in Wilmslow, Handforth, Alderley Edge and Styal.`,
   alternates: alternatesFor("/issues"),
   openGraph: {
-    title: `Past issues · ${siteName}`,
+    title: `Issues · ${siteName}`,
     description: `Every Friday note from ${siteName}.`,
     url: "/issues",
   },
@@ -21,8 +21,12 @@ export default function IssuesPage() {
     <div className="wrap">
       <header className="page-intro">
         <p className="kicker">Archive</p>
-        <h1>Past issues</h1>
-        <p>Each note stays here after it goes out on Friday. Start with the newest.</p>
+        <h1>Issues</h1>
+        <p>
+          {issues.length > 0
+            ? "Each note stays here after it goes out on Friday. Newest first."
+            : "Each Friday note will stay here after it goes out."}
+        </p>
       </header>
       {issues.length > 0 ? (
         <ul className="issue-list">
@@ -33,7 +37,9 @@ export default function IssuesPage() {
           ))}
         </ul>
       ) : (
-        <p className="empty">No issues yet. The first Friday note will be listed here.</p>
+        <div className="empty-card">
+          <p>{firstIssueMessage}</p>
+        </div>
       )}
     </div>
   );

@@ -7,13 +7,14 @@ export type Issue = {
   slug: string;
   title: string;
   date: string;
-  summary: string;
+  number: number;
+  preview: string;
   content: string;
   highlights: string[];
 };
 
 const issuesDirectory = path.join(process.cwd(), "content", "issues");
-const filenamePattern = /^(\d{4}-\d{2}-\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;
+const filenamePattern = /^(\d{4}-\d{2}-\d{2})\.md$/;
 const isoDatePattern = /^\d{4}-\d{2}-\d{2}$/;
 const inlineMarkdownPattern = /\[([^\]]+)\]\([^)]+\)/g;
 const emphasisPattern = /[*_`]/g;
@@ -34,62 +35,96 @@ function highlightsFrom(markdown: string): string[] {
 }
 
 function asIsoDate(value: unknown, filename: string): string {
+  let iso = "";
   if (value instanceof Date && !Number.isNaN(value.getTime())) {
     const year = value.getUTCFullYear();
     const month = String(value.getUTCMonth() + 1).padStart(2, "0");
     const day = String(value.getUTCDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
+    iso = `${year}-${month}-${day}`;
+  } else if (typeof value === "string" && isoDatePattern.test(value.trim())) {
+    iso = value.trim();
+  } else {
+    throw new Error(
+      `${filename} needs a frontmatter date in YYYY-MM-DD form. Quote it, for example date: "2026-12-04".`,
+    );
   }
-  if (typeof value === "string" && isoDatePattern.test(value.trim())) {
-    return value.trim();
+
+  const [year, month, day] = iso.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+    throw new Error(`${filename} has a frontmatter date that is not a real calendar day: ${iso}.`);
   }
-  throw new Error(
-    `${filename} needs a frontmatter date in YYYY-MM-DD form. Quote it, for example date: "2026-11-20".`,
-  );
+  return iso;
 }
 
-function requiredString(value: unknown, filename: string, field: "title" | "summary"): string {
+function requiredText(value: unknown, filename: string, field: "title" | "preview"): string {
   if (typeof value !== "string" || value.trim() === "") {
-    throw new Error(`${filename} is missing a frontmatter ${field}.`);
+    const hint =
+      field === "title"
+        ? "title (the issue title and email subject)"
+        : "preview (the short text for the home page, archive and RSS feed)";
+    throw new Error(`${filename} is missing a frontmatter ${hint}.`);
   }
   return value.trim();
+}
+
+function issueNumber(value: unknown, filename: string): number {
+  const parsed = typeof value === "number" ? value : typeof value === "string" ? Number(value.trim()) : Number.NaN;
+  if (!Number.isInteger(parsed) || parsed < 1) {
+    throw new Error(`${filename} needs a positive integer frontmatter number, for example number: 1.`);
+  }
+  return parsed;
+}
+
+/** Drop a leading title heading. The page already shows the frontmatter title. */
+export function issueMarkdown(markdown: string): string {
+  return markdown.replace(/^\uFEFF?\s*#[ \t]+[^\n]*(?:\r?\n)+/, "").trim();
 }
 
 function readIssueFile(filename: string): Issue {
   const match = filenamePattern.exec(filename);
   if (!match) {
-    throw new Error(
-      `${filename} should be named YYYY-MM-DD-short-slug.md, using lowercase letters, numbers and hyphens.`,
-    );
+    throw new Error(`${filename} should be named YYYY-MM-DD.md, for example 2026-12-04.md.`);
   }
 
   const raw = fs.readFileSync(path.join(issuesDirectory, filename), "utf8");
   const parsed = matter(raw);
   const date = asIsoDate(parsed.data.date, filename);
   if (date !== match[1]) {
-    throw new Error(`${filename} starts with ${match[1]} but its frontmatter date is ${date}.`);
+    throw new Error(`${filename} is dated ${match[1]} in the filename but ${date} in its frontmatter.`);
   }
 
+  const content = parsed.content.trim();
   return {
-    slug: filename.replace(/\.md$/, ""),
-    title: requiredString(parsed.data.title, filename, "title"),
+    slug: match[1],
+    title: requiredText(parsed.data.title, filename, "title"),
     date,
-    summary: requiredString(parsed.data.summary, filename, "summary"),
-    content: parsed.content.trim(),
-    highlights: highlightsFrom(parsed.content),
+    number: issueNumber(parsed.data.number, filename),
+    preview: requiredText(parsed.data.preview, filename, "preview"),
+    content,
+    highlights: highlightsFrom(content),
   };
 }
 
 export const getIssues = cache(function getIssues(): Issue[] {
   if (!fs.existsSync(issuesDirectory)) return [];
-  return fs
+  const issues = fs
     .readdirSync(issuesDirectory)
     .filter((filename) => filename.endsWith(".md"))
     .map(readIssueFile)
     .sort((a, b) => {
-      if (a.date === b.date) return b.slug.localeCompare(a.slug);
+      if (a.date === b.date) return b.number - a.number;
       return a.date < b.date ? 1 : -1;
     });
+
+  const seenNumbers = new Set<number>();
+  for (const issue of issues) {
+    if (seenNumbers.has(issue.number)) {
+      throw new Error(`Issue number ${issue.number} is used more than once in content/issues.`);
+    }
+    seenNumbers.add(issue.number);
+  }
+  return issues;
 });
 
 export function getIssue(slug: string): Issue | null {
@@ -126,6 +161,10 @@ export function formatIssueDate(isoDate: string): string {
   const [year, month, day] = isoDate.split("-").map(Number);
   const date = new Date(Date.UTC(year, month - 1, day));
   return `${weekdayFormat.format(date)} ${dayFormat.format(date)}`;
+}
+
+export function checkedOnNote(isoDate: string): string {
+  return `Details in this issue were checked on ${formatIssueDate(isoDate)}. Please confirm them on the official pages before you travel or apply.`;
 }
 
 /** Noon-adjacent UTC so the calendar day stays Friday in the UK. */
