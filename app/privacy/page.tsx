@@ -23,7 +23,7 @@ export default function PrivacyPage() {
       <header className="page-intro">
         <p className="kicker">Privacy</p>
         <h1>Privacy notice</h1>
-        <p>Last updated: 20 November 2026.</p>
+        <p>Last updated: 4 December 2026.</p>
         <p>
           This notice explains what {siteName} collects when you sign up for the Friday email, why, and how to stop
           it. It is written for the UK GDPR and the Privacy and Electronic Communications Regulations (PECR).
@@ -73,13 +73,13 @@ export default function PrivacyPage() {
         schools, colleges, councils or employers.
       </p>
       <p>
-        This website does not send the newsletter itself. The sign-up form only adds your contact to a list. Email is
-        sent later, from that list, once the owner has switched sending on.
+        This website does not send the newsletter itself. The sign-up form adds your contact to a list. The weekly
+        Friday newsletter is sent from that list.
       </p>
 
       <h2>Who processes it</h2>
       <p>
-        Contacts are stored with Resend, which will also deliver the email once sending is switched on. Resend&apos;s
+        Contacts are stored with Resend, which delivers the weekly Friday newsletter. Resend&apos;s
         privacy notice is at{" "}
         <a href="https://resend.com/legal/privacy-policy">resend.com/legal/privacy-policy</a>.
       </p>
