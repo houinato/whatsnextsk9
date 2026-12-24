@@ -243,7 +243,9 @@ main {
 }
 
 input[type="email"],
-input[type="text"] {
+input[type="text"],
+input[type="search"],
+select {
   width: 100%;
   min-height: 48px;
   padding: 0.65rem 0.8rem;
@@ -255,7 +257,9 @@ input[type="text"] {
 }
 
 input[type="email"]:focus,
-input[type="text"]:focus {
+input[type="text"]:focus,
+input[type="search"]:focus,
+select:focus {
   border-color: var(--clay);
   outline: 3px solid color-mix(in srgb, var(--clay) 35%, white);
   outline-offset: 1px;
@@ -659,6 +663,164 @@ input[type="text"]:focus {
   font-size: 1.15rem;
 }
 
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.25rem;
+}
+
+.category-pills a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.category-pills a:hover {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.directory-filters {
+  display: grid;
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.directory-list,
+.group-list,
+.plain-list {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain-list {
+  max-width: var(--measure);
+}
+
+.plain-list li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.directory-card,
+.group-card,
+.copy-badge,
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  box-shadow: var(--shadow);
+}
+
+.directory-card,
+.group-card,
+.copy-badge,
+.faq-item {
+  padding: 1.25rem 1.2rem 1.15rem;
+}
+
+.directory-card h2,
+.group-card h3,
+.copy-badge h2,
+.faq-item h3 {
+  margin: 0 0 0.45rem;
+}
+
+.directory-card h2 a,
+.group-card h3 a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.directory-card p,
+.group-card p,
+.faq-item p {
+  margin: 0.35rem 0 0;
+}
+
+.group-card ul {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.faq-block {
+  margin-top: 2.25rem;
+}
+
+.faq-block h2 {
+  margin: 0 0 0.9rem;
+}
+
+.faq-item + .faq-item {
+  margin-top: 0.8rem;
+}
+
+.newsletter-cta {
+  margin-top: 2.5rem;
+  max-width: 36rem;
+}
+
+.copy-badge {
+  margin-top: 1.5rem;
+}
+
+.copy-url {
+  word-break: break-all;
+}
+
+.copy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 0.9rem 0;
+}
+
+.button-inline {
+  width: auto;
+  min-width: 10rem;
+}
+
+.button-secondary {
+  background: var(--ink);
+}
+
+.button-secondary:hover {
+  background: #3a2d24;
+}
+
+.snippet {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: #fff;
+  font-family: ui-monospace, "Source Code Pro", monospace;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+}
+
+.page-card h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.4rem;
+}
+
+.page-card p + p {
+  margin-top: 0.7rem;
+}
+
 @media (min-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
@@ -671,6 +833,15 @@ input[type="text"]:focus {
 
   .benefits {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .directory-filters {
+    grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.8fr);
+    align-items: end;
+  }
+
+  .directory-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .issue-card.featured,

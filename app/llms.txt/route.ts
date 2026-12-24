@@ -30,6 +30,8 @@ The notes are written in British English. Links in each issue point at the offic
 
 - [Home](${absoluteUrl("/")}): the pitch, the newsletter sign-up, and the latest issue
 - [Issues](${absoluteUrl("/issues")}): the archive
+- [Directory](${absoluteUrl("/directory")}): local businesses seen in Wilmslow and SK9 Facebook groups
+- [Local Groups](${absoluteUrl("/groups")}): public and private Wilmslow-area Facebook groups
 - [About](${absoluteUrl("/about")}): what the project is, and what it is not
 - [Privacy](${absoluteUrl("/privacy")}): UK GDPR and PECR notice, including how to unsubscribe
 - [RSS](${absoluteUrl("/feed.xml")}): the feed of issues

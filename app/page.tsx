@@ -57,6 +57,38 @@ export default function HomePage() {
         )}
       </section>
 
+      <section className="band" aria-labelledby="local-heading">
+        <div className="section-head">
+          <h2 id="local-heading">Wilmslow and SK9 locally</h2>
+        </div>
+        <div className="benefits">
+          <article className="benefit">
+            <h3>
+              <Link href="/directory">Local business directory</Link>
+            </h3>
+            <p>
+              Search 55 local businesses seen in Wilmslow-area Facebook groups, from food and trades to pets, classes
+              and family services.
+            </p>
+          </article>
+          <article className="benefit">
+            <h3>
+              <Link href="/groups">Local Facebook groups</Link>
+            </h3>
+            <p>
+              A guide to the public Wilmslow groups, including What&apos;s On Wilmslow&apos;s SK9 rule and Wilmslow
+              Hub&apos;s Wednesday 10pm business-ad slot.
+            </p>
+          </article>
+          <article className="benefit">
+            <h3>
+              <Link href="/#signup">Friday email</Link>
+            </h3>
+            <p>Get the weekly What&apos;s On in Wilmslow email, with the Friday note for SK9 families.</p>
+          </article>
+        </div>
+      </section>
+
       <section className="band" aria-labelledby="friday-heading">
         <div className="section-head">
           <h2 id="friday-heading">What you get each Friday</h2>
