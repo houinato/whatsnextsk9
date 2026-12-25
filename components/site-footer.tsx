@@ -19,6 +19,12 @@ export function SiteFooter() {
                 <Link href="/issues">Issues</Link>
               </li>
               <li>
+                <Link href="/directory">Directory</Link>
+              </li>
+              <li>
+                <Link href="/groups">Local Groups</Link>
+              </li>
+              <li>
                 <Link href="/about">About</Link>
               </li>
               <li>

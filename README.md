@@ -79,7 +79,7 @@ Copy `.env.example` to `.env.local` for local work. On Vercel, add the same name
 | --- | --- | --- |
 | `RESEND_API_KEY` | Yes | Resend API key. Used only to store a contact. The site does not send email. |
 | `RESEND_AUDIENCE_ID` | Yes | The Resend **segment** id for the newsletter list. Resend renamed audiences to segments. Create a segment in the Resend dashboard and paste its id here. |
-| `NEXT_PUBLIC_SITE_URL` | No | Public site URL, with no trailing slash, for canonical links, Open Graph, the sitemap, RSS and `/llms.txt`. Defaults to `https://whatsnextsk9.vercel.app`. Set the real domain before sharing the site. |
+| `NEXT_PUBLIC_SITE_URL` | No | Public site URL, with no trailing slash, for canonical links, Open Graph, the sitemap, RSS and `/llms.txt`. Defaults to `https://whatsnextsk9.co.uk`. Set the real domain before sharing the site. |
 
 If either Resend variable is missing or empty, `POST /api/subscribe` returns a friendly “sign-up isn’t open yet” message and does not call Resend.
 
@@ -92,6 +92,10 @@ The privacy notice names Frederic Houinato as the data controller. Contact and p
 - `/` — pitch, sign-up, latest issue, what arrives each Friday
 - `/issues` — archive
 - `/issues/YYYY-MM-DD` — one issue, for example `/issues/2026-12-04`
+- `/directory` — searchable local business directory for Wilmslow and SK9
+- `/directory/[category]` — one directory category, for example `/directory/food-and-drink`
+- `/directory/business/[slug]` — one business listing
+- `/groups` — guide to local Facebook groups
 - `/about` — what the project is
 - `/privacy` — UK GDPR and PECR notice
 - `/feed.xml` — RSS

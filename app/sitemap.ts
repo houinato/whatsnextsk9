@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { businesses, businessPath, categories, categoryPath, directoryCheckedOn } from "@/lib/directory";
+import { groupsCheckedOn } from "@/lib/groups";
 import { getIssues } from "@/lib/issues";
 import { absoluteUrl } from "@/lib/site";
 
@@ -20,6 +22,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: absoluteUrl("/directory"),
+      lastModified: directoryCheckedOn,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/groups"),
+      lastModified: groupsCheckedOn,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: absoluteUrl("/about"),
       changeFrequency: "yearly",
       priority: 0.4,
@@ -29,6 +43,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    ...categories.map((category) => ({
+      url: absoluteUrl(categoryPath(category.slug)),
+      lastModified: directoryCheckedOn,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    ...businesses.map((business) => ({
+      url: absoluteUrl(businessPath(business.slug)),
+      lastModified: directoryCheckedOn,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     ...issues.map((issue) => ({
       url: absoluteUrl(`/issues/${issue.slug}`),
       lastModified: issue.date,
