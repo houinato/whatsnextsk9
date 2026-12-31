@@ -40,6 +40,8 @@ export default function DirectoryPage() {
         <p>
           Listings are not reviews or paid placements. Phone numbers, websites and areas appear only when they were
           verified in the scan. Civic and community posters sit on the <Link href="/groups">Local Groups</Link> page.
+          Local apprenticeships and work experience are listed on the{" "}
+          <Link href="/apprenticeships">apprenticeships page</Link>.
         </p>
       </header>
 

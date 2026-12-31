@@ -39,7 +39,9 @@ export default function AboutPage() {
       <p>
         The site also keeps a <Link href="/directory">local business directory</Link> and a{" "}
         <Link href="/groups">guide to Wilmslow Facebook groups</Link>. Those pages record public posts. They are not
-        reviews, and they are not paid listings.
+        reviews, and they are not paid listings. There is also a list of{" "}
+        <Link href="/apprenticeships">local apprenticeships and work experience</Link> and a{" "}
+        <Link href="/careers-quiz">careers-match quiz</Link> for young people.
       </p>
 
       <h2>Independent, on purpose</h2>

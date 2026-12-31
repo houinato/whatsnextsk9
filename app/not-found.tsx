@@ -24,6 +24,10 @@ export default function NotFound() {
         <Link className="text-link" href="/directory">
           Local directory
         </Link>
+        {" · "}
+        <Link className="text-link" href="/apprenticeships">
+          Apprenticeships
+        </Link>
       </p>
     </div>
   );

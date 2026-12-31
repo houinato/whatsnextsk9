@@ -1,0 +1,838 @@
+{
+  "title": "SK9 careers match quiz",
+  "version": "draft 31 Dec 2026",
+  "privacy": "No login. No names, emails or other personal data are collected or stored. Answers stay in the browser.",
+  "audience": "Young people aged about 14-18, school leavers, and parents or carers helping them.",
+  "interest_tags": [
+    {
+      "id": "hands_on",
+      "label": "Hands-on & building"
+    },
+    {
+      "id": "outdoors",
+      "label": "Outdoors & nature"
+    },
+    {
+      "id": "animals",
+      "label": "Animals"
+    },
+    {
+      "id": "science",
+      "label": "Science & labs"
+    },
+    {
+      "id": "tech",
+      "label": "Tech & computers"
+    },
+    {
+      "id": "creative",
+      "label": "Creative & design"
+    },
+    {
+      "id": "people",
+      "label": "People & caring"
+    },
+    {
+      "id": "sport",
+      "label": "Sport & fitness"
+    },
+    {
+      "id": "business",
+      "label": "Business & money"
+    },
+    {
+      "id": "food",
+      "label": "Food & hospitality"
+    },
+    {
+      "id": "engineering",
+      "label": "Vehicles & engineering"
+    },
+    {
+      "id": "public_service",
+      "label": "Law & public service"
+    },
+    {
+      "id": "aviation",
+      "label": "Travel & aviation"
+    },
+    {
+      "id": "retail",
+      "label": "Retail & customers"
+    },
+    {
+      "id": "heritage",
+      "label": "Heritage & history"
+    }
+  ],
+  "employer_tag_map": {
+    "hands-on & building": "hands_on",
+    "outdoors & nature": "outdoors",
+    "animals": "animals",
+    "science & labs": "science",
+    "tech & computers": "tech",
+    "creative & design": "creative",
+    "people & caring": "people",
+    "sport & fitness": "sport",
+    "business & money": "business",
+    "food & hospitality": "food",
+    "vehicles & engineering": "engineering",
+    "law & public service": "public_service",
+    "travel & aviation": "aviation",
+    "retail & customers": "retail",
+    "heritage & history": "heritage"
+  },
+  "sections": [
+    {
+      "id": "enjoy",
+      "title": "Things you enjoy doing"
+    },
+    {
+      "id": "hobbies",
+      "title": "Hobbies and interests"
+    },
+    {
+      "id": "studies",
+      "title": "What you study"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "section": "enjoy",
+      "text": "Which of these would you most enjoy doing on a work day? Pick up to 2.",
+      "max_choices": 2,
+      "answers": [
+        {
+          "id": "q1a",
+          "text": "Fixing, building or making something with my hands",
+          "weights": {
+            "hands_on": 3,
+            "engineering": 1
+          }
+        },
+        {
+          "id": "q1b",
+          "text": "Doing experiments or finding out how things work",
+          "weights": {
+            "science": 3,
+            "tech": 1
+          }
+        },
+        {
+          "id": "q1c",
+          "text": "Helping, caring for or teaching people",
+          "weights": {
+            "people": 3
+          }
+        },
+        {
+          "id": "q1d",
+          "text": "Coming up with ideas, designs or content",
+          "weights": {
+            "creative": 3
+          }
+        },
+        {
+          "id": "q1e",
+          "text": "Organising things, selling or working with money",
+          "weights": {
+            "business": 3,
+            "retail": 1
+          }
+        },
+        {
+          "id": "q1f",
+          "text": "Being outside or travelling around",
+          "weights": {
+            "outdoors": 2,
+            "aviation": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "section": "enjoy",
+      "text": "What kind of place would you like to work in?",
+      "max_choices": 1,
+      "answers": [
+        {
+          "id": "q2a",
+          "text": "A lab, hospital, dental practice or clinic",
+          "weights": {
+            "science": 2,
+            "people": 2
+          }
+        },
+        {
+          "id": "q2b",
+          "text": "An office, bank or business",
+          "weights": {
+            "business": 3
+          }
+        },
+        {
+          "id": "q2c",
+          "text": "A workshop, factory, garage or building site",
+          "weights": {
+            "hands_on": 2,
+            "engineering": 2
+          }
+        },
+        {
+          "id": "q2d",
+          "text": "Outdoors, on a farm, in a park or on the land",
+          "weights": {
+            "outdoors": 3,
+            "animals": 1
+          }
+        },
+        {
+          "id": "q2e",
+          "text": "A busy airport, station or somewhere always on the move",
+          "weights": {
+            "aviation": 3
+          }
+        },
+        {
+          "id": "q2f",
+          "text": "A salon, studio or creative space",
+          "weights": {
+            "creative": 3,
+            "retail": 1
+          }
+        },
+        {
+          "id": "q2g",
+          "text": "A nursery, school or care setting",
+          "weights": {
+            "people": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "section": "enjoy",
+      "text": "Which school project would you pick?",
+      "max_choices": 1,
+      "answers": [
+        {
+          "id": "q3a",
+          "text": "Coding an app or a game",
+          "weights": {
+            "tech": 3
+          }
+        },
+        {
+          "id": "q3b",
+          "text": "Planning and running a mini business",
+          "weights": {
+            "business": 3
+          }
+        },
+        {
+          "id": "q3c",
+          "text": "Looking after animals or a wildlife area",
+          "weights": {
+            "animals": 3,
+            "outdoors": 1
+          }
+        },
+        {
+          "id": "q3d",
+          "text": "Running an event, or helping at a community project",
+          "weights": {
+            "people": 2,
+            "public_service": 1,
+            "food": 1
+          }
+        },
+        {
+          "id": "q3e",
+          "text": "Researching a science topic",
+          "weights": {
+            "science": 3
+          }
+        },
+        {
+          "id": "q3f",
+          "text": "Designing a poster, outfit or product",
+          "weights": {
+            "creative": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "section": "hobbies",
+      "text": "What do you do in your free time? Pick up to 3.",
+      "max_choices": 3,
+      "answers": [
+        {
+          "id": "q4a",
+          "text": "Gaming",
+          "weights": {
+            "tech": 2
+          }
+        },
+        {
+          "id": "q4b",
+          "text": "Coding or building computers",
+          "weights": {
+            "tech": 3
+          }
+        },
+        {
+          "id": "q4c",
+          "text": "Football or other team sport",
+          "weights": {
+            "sport": 3
+          }
+        },
+        {
+          "id": "q4d",
+          "text": "Gym, running or fitness",
+          "weights": {
+            "sport": 3,
+            "public_service": 1
+          }
+        },
+        {
+          "id": "q4e",
+          "text": "Baking or cooking",
+          "weights": {
+            "food": 3
+          }
+        },
+        {
+          "id": "q4f",
+          "text": "Drawing, painting or photography",
+          "weights": {
+            "creative": 3
+          }
+        },
+        {
+          "id": "q4g",
+          "text": "Lego, models or fixing things",
+          "weights": {
+            "hands_on": 3,
+            "engineering": 1
+          }
+        },
+        {
+          "id": "q4h",
+          "text": "Looking after pets or animals",
+          "weights": {
+            "animals": 3
+          }
+        },
+        {
+          "id": "q4i",
+          "text": "Walking, cycling or being outdoors",
+          "weights": {
+            "outdoors": 3
+          }
+        },
+        {
+          "id": "q4j",
+          "text": "Volunteering or helping others",
+          "weights": {
+            "people": 2,
+            "public_service": 1
+          }
+        },
+        {
+          "id": "q4k",
+          "text": "Music, drama or dance",
+          "weights": {
+            "creative": 2
+          }
+        },
+        {
+          "id": "q4l",
+          "text": "Shopping, fashion or beauty",
+          "weights": {
+            "retail": 2,
+            "creative": 1
+          }
+        },
+        {
+          "id": "q4m",
+          "text": "Travel or planespotting",
+          "weights": {
+            "aviation": 3
+          }
+        },
+        {
+          "id": "q4n",
+          "text": "History, museums or old buildings",
+          "weights": {
+            "heritage": 3
+          }
+        },
+        {
+          "id": "q4o",
+          "text": "Cars, bikes or how machines work",
+          "weights": {
+            "engineering": 3,
+            "hands_on": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "section": "hobbies",
+      "text": "Which club or activity sounds most like you?",
+      "max_choices": 1,
+      "answers": [
+        {
+          "id": "q5a",
+          "text": "Science, coding or robotics club",
+          "weights": {
+            "science": 2,
+            "tech": 2
+          }
+        },
+        {
+          "id": "q5b",
+          "text": "Duke of Edinburgh, Scouts or Guides, or cadets",
+          "weights": {
+            "outdoors": 2,
+            "public_service": 1,
+            "people": 1
+          }
+        },
+        {
+          "id": "q5c",
+          "text": "Sports team or fitness club",
+          "weights": {
+            "sport": 3
+          }
+        },
+        {
+          "id": "q5d",
+          "text": "Art, music or drama group",
+          "weights": {
+            "creative": 3
+          }
+        },
+        {
+          "id": "q5e",
+          "text": "Young enterprise or debating",
+          "weights": {
+            "business": 2,
+            "public_service": 1
+          }
+        },
+        {
+          "id": "q5f",
+          "text": "Animal or conservation group",
+          "weights": {
+            "animals": 2,
+            "outdoors": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "section": "hobbies",
+      "text": "What do friends or family usually ask you for help with?",
+      "max_choices": 1,
+      "answers": [
+        {
+          "id": "q6a",
+          "text": "Tech problems",
+          "weights": {
+            "tech": 3
+          }
+        },
+        {
+          "id": "q6b",
+          "text": "Advice or a listening ear",
+          "weights": {
+            "people": 3
+          }
+        },
+        {
+          "id": "q6c",
+          "text": "Fixing or putting things together",
+          "weights": {
+            "hands_on": 3
+          }
+        },
+        {
+          "id": "q6d",
+          "text": "Planning, money or organising",
+          "weights": {
+            "business": 3
+          }
+        },
+        {
+          "id": "q6e",
+          "text": "Creative ideas",
+          "weights": {
+            "creative": 3
+          }
+        },
+        {
+          "id": "q6f",
+          "text": "Training, sport or fitness",
+          "weights": {
+            "sport": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "section": "studies",
+      "text": "Which subjects do you enjoy or do best in? Pick up to 3.",
+      "max_choices": 3,
+      "answers": [
+        {
+          "id": "q7a",
+          "text": "Maths or Statistics",
+          "weights": {
+            "business": 2,
+            "tech": 1,
+            "science": 1
+          }
+        },
+        {
+          "id": "q7b",
+          "text": "English",
+          "weights": {
+            "creative": 1,
+            "people": 1,
+            "business": 1
+          }
+        },
+        {
+          "id": "q7c",
+          "text": "Biology",
+          "weights": {
+            "science": 2,
+            "animals": 1,
+            "people": 1
+          }
+        },
+        {
+          "id": "q7d",
+          "text": "Chemistry",
+          "weights": {
+            "science": 3
+          }
+        },
+        {
+          "id": "q7e",
+          "text": "Physics",
+          "weights": {
+            "science": 2,
+            "engineering": 2
+          }
+        },
+        {
+          "id": "q7f",
+          "text": "Combined Science",
+          "weights": {
+            "science": 2
+          }
+        },
+        {
+          "id": "q7g",
+          "text": "Computing or IT",
+          "weights": {
+            "tech": 3
+          }
+        },
+        {
+          "id": "q7h",
+          "text": "Design & Technology or Engineering",
+          "weights": {
+            "hands_on": 2,
+            "engineering": 2
+          }
+        },
+        {
+          "id": "q7i",
+          "text": "Art, Design or Photography",
+          "weights": {
+            "creative": 3
+          }
+        },
+        {
+          "id": "q7j",
+          "text": "Business or Economics",
+          "weights": {
+            "business": 3
+          }
+        },
+        {
+          "id": "q7k",
+          "text": "Geography",
+          "weights": {
+            "outdoors": 2,
+            "aviation": 1
+          }
+        },
+        {
+          "id": "q7l",
+          "text": "History",
+          "weights": {
+            "heritage": 3
+          }
+        },
+        {
+          "id": "q7m",
+          "text": "PE or Sport",
+          "weights": {
+            "sport": 3
+          }
+        },
+        {
+          "id": "q7n",
+          "text": "Food Technology or Hospitality",
+          "weights": {
+            "food": 3
+          }
+        },
+        {
+          "id": "q7o",
+          "text": "Health & Social Care or Child Development",
+          "weights": {
+            "people": 3
+          }
+        },
+        {
+          "id": "q7p",
+          "text": "Psychology or Sociology",
+          "weights": {
+            "people": 2
+          }
+        },
+        {
+          "id": "q7q",
+          "text": "Languages",
+          "weights": {
+            "aviation": 1,
+            "retail": 1,
+            "business": 1
+          }
+        },
+        {
+          "id": "q7r",
+          "text": "Music or Drama",
+          "weights": {
+            "creative": 2
+          }
+        },
+        {
+          "id": "q7s",
+          "text": "Animal Care",
+          "weights": {
+            "animals": 3
+          }
+        },
+        {
+          "id": "q7t",
+          "text": "Hair & Beauty",
+          "weights": {
+            "creative": 2,
+            "retail": 1
+          }
+        },
+        {
+          "id": "q7u",
+          "text": "Construction",
+          "weights": {
+            "hands_on": 3
+          }
+        },
+        {
+          "id": "q7v",
+          "text": "Law",
+          "weights": {
+            "public_service": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "section": "studies",
+      "text": "What are you studying towards, or thinking about next?",
+      "max_choices": 1,
+      "answers": [
+        {
+          "id": "q8a",
+          "text": "GCSEs",
+          "weights": {}
+        },
+        {
+          "id": "q8b",
+          "text": "A-levels",
+          "weights": {}
+        },
+        {
+          "id": "q8c",
+          "text": "BTEC, T Level or another college course",
+          "weights": {
+            "hands_on": 1
+          }
+        },
+        {
+          "id": "q8d",
+          "text": "I'm leaving school or college soon and looking at jobs or apprenticeships",
+          "weights": {}
+        },
+        {
+          "id": "q8e",
+          "text": "Not sure yet",
+          "weights": {}
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "section": "studies",
+      "text": "What matters most to you in your next step?",
+      "max_choices": 1,
+      "answers": [
+        {
+          "id": "q9a",
+          "text": "Earning while I learn through an apprenticeship",
+          "weights": {}
+        },
+        {
+          "id": "q9b",
+          "text": "Trying a workplace through work experience first",
+          "weights": {}
+        },
+        {
+          "id": "q9c",
+          "text": "Keeping my options open for university",
+          "weights": {}
+        },
+        {
+          "id": "q9d",
+          "text": "Not sure yet",
+          "weights": {}
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "method": "Add the weights of every chosen answer to the matching interest tags. For each employer, add up the user's scores for the tags that employer is tagged with. Rank employers by that total, highest first.",
+    "tie_break": [
+      "More matching tags in common",
+      "Closer to SK9 (Wilmslow, Handforth and Alderley Edge first)",
+      "Both apprenticeships and work experience before one type only",
+      "Alphabetical by organisation"
+    ],
+    "top_career_areas": 3,
+    "employers_per_area": 3,
+    "exclude_from_matching": "Entries with listing_type training_provider or scheme are shown as 'Where to look next' rather than matched as employers.",
+    "filters_from_q9": {
+      "q9a": "Show apprenticeship opportunities first",
+      "q9b": "Show work experience opportunities first",
+      "q9c": "No change",
+      "q9d": "No change"
+    },
+    "no_match_fallback": "If fewer than 3 employers match, fill the list with the nearest employers in the next highest career area, and link to Find an apprenticeship near SK9."
+  },
+  "result_categories": {
+    "science": {
+      "title": "Science & labs",
+      "copy": "You like finding out how things work and getting stuck into experiments. Local science, health and lab employers could be a great match."
+    },
+    "tech": {
+      "title": "Tech & computers",
+      "copy": "You enjoy technology, problem solving and digital skills. Look at local tech, data and software apprenticeships."
+    },
+    "engineering": {
+      "title": "Vehicles & engineering",
+      "copy": "You like machines, vehicles and how things are built. Engineering and manufacturing employers nearby could suit you."
+    },
+    "hands_on": {
+      "title": "Hands-on & building",
+      "copy": "You like making, fixing and working with your hands. Practical apprenticeships and trade roles could be a good fit."
+    },
+    "people": {
+      "title": "People & caring",
+      "copy": "You enjoy helping, caring for or supporting people. Health, childcare and care roles locally could suit you well."
+    },
+    "business": {
+      "title": "Business & money",
+      "copy": "You like organising, planning and working with money or customers. Local business, finance and recruitment employers could be a match."
+    },
+    "creative": {
+      "title": "Creative & design",
+      "copy": "You enjoy designing, styling and coming up with ideas. Creative apprenticeships such as hairdressing could suit you."
+    },
+    "outdoors": {
+      "title": "Outdoors & nature",
+      "copy": "You like being outside and working with land or the environment. Outdoor and rural roles nearby could be a good fit."
+    },
+    "animals": {
+      "title": "Animals",
+      "copy": "You care about animals and enjoy looking after them. Local animal care placements could be worth a look."
+    },
+    "sport": {
+      "title": "Sport, fitness & active public service",
+      "copy": "You like being active and working in a team. Active roles, including the fire service, could suit you."
+    },
+    "public_service": {
+      "title": "Law & public service",
+      "copy": "You like fairness, community and serving the public. Council, emergency service and public sector routes could suit you."
+    },
+    "aviation": {
+      "title": "Travel & aviation",
+      "copy": "You are interested in travel, airports and being on the move. Aviation employers near Wilmslow could be a match."
+    },
+    "retail": {
+      "title": "Retail & customers",
+      "copy": "You enjoy working with customers and helping people find what they need. Customer-facing roles could suit you."
+    },
+    "food": {
+      "title": "Food & hospitality",
+      "copy": "You enjoy cooking and looking after guests. Hospitality and catering routes could be a good fit."
+    },
+    "heritage": {
+      "title": "Heritage & history",
+      "copy": "You enjoy history and heritage. Keep an eye out for heritage and visitor attraction opportunities locally."
+    }
+  },
+  "result_copy": {
+    "heading": "Your top career matches",
+    "intro": "Based on what you enjoy, your hobbies and what you study, these are the career areas that fit you best, with local employers that offer apprenticeships or work experience.",
+    "area_line": "{rank}. {area_title}",
+    "employer_line": "{organisation}, {town}: {opportunity_types}. {apply_label}",
+    "apply_label": "See details and apply",
+    "disclaimer": "This quiz gives ideas, not advice. Opportunities change often, so check the employer's own page and talk to your school's careers adviser before applying.",
+    "next_steps_heading": "Where to look next",
+    "parents_note": "Parents and carers: these results can help start a conversation about options after GCSEs or sixth form."
+  },
+  "hobby_to_tag_map": {
+    "gaming": "tech & computers",
+    "coding": "tech & computers",
+    "football": "sport & fitness",
+    "gym or running": "sport & fitness",
+    "baking or cooking": "food & hospitality",
+    "drawing or photography": "creative & design",
+    "Lego or fixing things": "hands-on & building",
+    "pets or animals": "animals",
+    "walking or cycling": "outdoors & nature",
+    "volunteering": "people & caring",
+    "music, drama or dance": "creative & design",
+    "fashion or beauty": "retail & customers",
+    "travel or planespotting": "travel & aviation",
+    "history or museums": "heritage & history",
+    "cars, bikes or machines": "vehicles & engineering",
+    "cadets or Duke of Edinburgh": "law & public service"
+  }
+}

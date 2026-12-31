@@ -8,6 +8,8 @@ const links = [
   { href: "/issues", label: "Issues" },
   { href: "/directory", label: "Directory" },
   { href: "/groups", label: "Local Groups" },
+  { href: "/apprenticeships", label: "Apprenticeships" },
+  { href: "/careers-quiz", label: "Careers quiz" },
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
 ];

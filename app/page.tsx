@@ -82,6 +82,24 @@ export default function HomePage() {
           </article>
           <article className="benefit">
             <h3>
+              <Link href="/apprenticeships">Apprenticeships and work experience</Link>
+            </h3>
+            <p>
+              Local employers and organisations that take apprentices or offer work experience, with the source for
+              each listing.
+            </p>
+          </article>
+          <article className="benefit">
+            <h3>
+              <Link href="/careers-quiz">SK9 careers quiz</Link>
+            </h3>
+            <p>
+              Nine questions about what you enjoy, your hobbies and what you study, with local employer matches. No
+              sign-up.
+            </p>
+          </article>
+          <article className="benefit">
+            <h3>
               <Link href="/#signup">Friday email</Link>
             </h3>
             <p>Get the weekly What&apos;s On in Wilmslow email, with the Friday note for SK9 families.</p>

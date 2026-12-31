@@ -32,6 +32,9 @@ The notes are written in British English. Links in each issue point at the offic
 - [Issues](${absoluteUrl("/issues")}): the archive
 - [Directory](${absoluteUrl("/directory")}): local businesses seen in Wilmslow and SK9 Facebook groups
 - [Local Groups](${absoluteUrl("/groups")}): public and private Wilmslow-area Facebook groups
+- [Apprenticeships](${absoluteUrl("/apprenticeships")}): local employers offering apprenticeships and/or work experience
+- [Work experience](${absoluteUrl("/apprenticeships/work-experience")}): work experience listings near Wilmslow and SK9
+- [Careers quiz](${absoluteUrl("/careers-quiz")}): a client-side quiz that matches young people to local employers
 - [About](${absoluteUrl("/about")}): what the project is, and what it is not
 - [Privacy](${absoluteUrl("/privacy")}): UK GDPR and PECR notice, including how to unsubscribe
 - [RSS](${absoluteUrl("/feed.xml")}): the feed of issues

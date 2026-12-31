@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { businesses, businessPath, categories, categoryPath, directoryCheckedOn } from "@/lib/directory";
+import { employerPath, employers, employersCheckedOn } from "@/lib/employers";
 import { groupsCheckedOn } from "@/lib/groups";
 import { getIssues } from "@/lib/issues";
 import { absoluteUrl } from "@/lib/site";
@@ -34,6 +35,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: absoluteUrl("/apprenticeships"),
+      lastModified: employersCheckedOn,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: absoluteUrl("/apprenticeships/work-experience"),
+      lastModified: employersCheckedOn,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: absoluteUrl("/careers-quiz"),
+      lastModified: employersCheckedOn,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: absoluteUrl("/about"),
       changeFrequency: "yearly",
       priority: 0.4,
@@ -53,6 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(businessPath(business.slug)),
       lastModified: directoryCheckedOn,
       changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
+    ...employers.map((employer) => ({
+      url: absoluteUrl(employerPath(employer.id)),
+      lastModified: employersCheckedOn,
+      changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
     ...issues.map((issue) => ({

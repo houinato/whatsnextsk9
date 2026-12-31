@@ -50,6 +50,10 @@ export default function PrivacyPage() {
         We do not ask for your age, school, address or CV. Please do not put those in the name field.
       </p>
       <p>
+        The <Link href="/careers-quiz">careers quiz</Link> does not ask for a name, email or any other personal
+        details. Answers stay in the browser and are not sent to this site.
+      </p>
+      <p>
         The form includes a hidden field that people are not meant to fill in. It is there to catch automated spam. If
         it is filled in, the submission is ignored and nothing is stored.
       </p>
