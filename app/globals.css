@@ -309,6 +309,11 @@ select:focus {
   background: var(--clay-deep);
 }
 
+a.button,
+a.button:hover {
+  color: #fff;
+}
+
 .button:disabled {
   cursor: wait;
   opacity: 0.72;
