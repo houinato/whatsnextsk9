@@ -10,8 +10,25 @@ type FormStatus =
   | { kind: "success"; message: string }
   | { kind: "error"; message: string; field?: Field };
 
-export function SignupForm() {
+export function SignupForm({
+  idPrefix = "",
+  heading = "Get Friday's note",
+  lead = "One email each Friday. Your address is used only for that. You can unsubscribe whenever you like.",
+}: {
+  idPrefix?: string;
+  heading?: string;
+  lead?: string;
+}) {
   const [status, setStatus] = useState<FormStatus>({ kind: "idle" });
+  const prefix = idPrefix ? `${idPrefix}-` : "";
+  const formId = idPrefix ? `${idPrefix}-signup` : "signup";
+  const headingId = `${prefix}signup-heading`;
+  const emailId = `${prefix}email`;
+  const firstNameId = `${prefix}firstName`;
+  const consentId = `${prefix}consent`;
+  const consentHintId = `${prefix}consent-hint`;
+  const faxId = `${prefix}fax_number`;
+  const statusId = `${prefix}signup-status`;
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -64,21 +81,19 @@ export function SignupForm() {
   const submitting = status.kind === "submitting";
 
   return (
-    <form className="signup" id="signup" action="/api/subscribe" method="post" onSubmit={onSubmit} noValidate>
-      <h2 id="signup-heading">Get Friday&apos;s note</h2>
-      <p className="signup-lead">
-        One email each Friday. Your address is used only for that. You can unsubscribe whenever you like.
-      </p>
+    <form className="signup" id={formId} action="/api/subscribe" method="post" onSubmit={onSubmit} noValidate>
+      <h2 id={headingId}>{heading}</h2>
+      <p className="signup-lead">{lead}</p>
 
       <div className="honeypot" aria-hidden="true">
-        <label htmlFor="fax_number">Fax number</label>
-        <input id="fax_number" name="fax_number" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        <label htmlFor={faxId}>Fax number</label>
+        <input id={faxId} name="fax_number" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
       <div className="field">
-        <label htmlFor="email">Email address</label>
+        <label htmlFor={emailId}>Email address</label>
         <input
-          id="email"
+          id={emailId}
           name="email"
           type="email"
           inputMode="email"
@@ -87,41 +102,41 @@ export function SignupForm() {
           maxLength={254}
           spellCheck={false}
           aria-invalid={field === "email" ? true : undefined}
-          aria-describedby={field === "email" ? "signup-status" : undefined}
+          aria-describedby={field === "email" ? statusId : undefined}
         />
       </div>
 
       <div className="field">
-        <label htmlFor="firstName">
+        <label htmlFor={firstNameId}>
           First name <span className="optional">(optional)</span>
         </label>
         <input
-          id="firstName"
+          id={firstNameId}
           name="firstName"
           type="text"
           autoComplete="given-name"
           maxLength={80}
           aria-invalid={field === "firstName" ? true : undefined}
-          aria-describedby={field === "firstName" ? "signup-status" : undefined}
+          aria-describedby={field === "firstName" ? statusId : undefined}
         />
       </div>
 
       <div className="consent">
         <input
-          id="consent"
+          id={consentId}
           name="consent"
           type="checkbox"
           value="on"
           required
           aria-invalid={field === "consent" ? true : undefined}
-          aria-describedby="consent-hint"
+          aria-describedby={consentHintId}
         />
-        <label htmlFor="consent">
+        <label htmlFor={consentId}>
           Yes. Email me What&apos;s Next SK9 each Friday. I understand this is an independent newsletter and not
           official careers advice, and I can unsubscribe at any time.
         </label>
       </div>
-      <p id="consent-hint" className="field-hint">
+      <p id={consentHintId} className="field-hint">
         The box is there so we only write to people who have asked. See the{" "}
         <a href="/privacy">privacy notice</a>.
       </p>
@@ -131,7 +146,7 @@ export function SignupForm() {
       </button>
 
       <p
-        id="signup-status"
+        id={statusId}
         className={status.kind === "success" ? "form-status success" : "form-status"}
         role="status"
         aria-live="polite"

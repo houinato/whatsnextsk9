@@ -20,7 +20,7 @@ export const owner = {
   contactEmail: "houinato@gmail.com",
 } as const;
 
-const FALLBACK_SITE_URL = "https://whatsnextsk9.vercel.app";
+const FALLBACK_SITE_URL = "https://whatsnextsk9.co.uk";
 
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();

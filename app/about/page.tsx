@@ -36,6 +36,11 @@ export default function AboutPage() {
         links go to the official page, so you can check the detail and apply there. Dates and vacancies change. Please
         re-check before you travel or apply.
       </p>
+      <p>
+        The site also keeps a <Link href="/directory">local business directory</Link> and a{" "}
+        <Link href="/groups">guide to Wilmslow Facebook groups</Link>. Those pages record public posts. They are not
+        reviews, and they are not paid listings.
+      </p>
 
       <h2>Independent, on purpose</h2>
       <p>

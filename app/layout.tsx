@@ -3,7 +3,8 @@ import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { absoluteUrl, alternatesFor, getSiteUrl, pitch, siteName } from "@/lib/site";
+import { websiteGraph } from "@/lib/schema";
+import { alternatesFor, getSiteUrl, pitch, siteName } from "@/lib/site";
 import "./globals.css";
 
 const display = Fraunces({
@@ -64,38 +65,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const url = getSiteUrl();
-  const graph = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": `${url}/#website`,
-        name: siteName,
-        url,
-        description: pitch,
-        inLanguage: "en-GB",
-        publisher: { "@id": `${url}/#organisation` },
-      },
-      {
-        "@type": "Blog",
-        "@id": `${url}/#blog`,
-        name: siteName,
-        url: absoluteUrl("/issues"),
-        description: pitch,
-        inLanguage: "en-GB",
-        publisher: { "@id": `${url}/#organisation` },
-      },
-      {
-        "@type": "Organization",
-        "@id": `${url}/#organisation`,
-        name: siteName,
-        url,
-        description:
-          "Independent Friday newsletter for parents and teens in Wilmslow, Handforth, Alderley Edge and Styal.",
-      },
-    ],
-  };
+  const graph = websiteGraph();
 
   return (
     <html lang="en-GB" className={`${display.variable} ${body.variable}`}>
