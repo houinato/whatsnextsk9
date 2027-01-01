@@ -96,6 +96,10 @@ The privacy notice names Frederic Houinato as the data controller. Contact and p
 - `/directory/[category]` — one directory category, for example `/directory/food-and-drink`
 - `/directory/business/[slug]` — one business listing
 - `/groups` — guide to local Facebook groups
+- `/apprenticeships` — local employers offering apprenticeships and/or work experience
+- `/apprenticeships/work-experience` — work experience listings
+- `/apprenticeships/[slug]` — one employer, provider or scheme
+- `/careers-quiz` — careers-match quiz for young people
 - `/about` — what the project is
 - `/privacy` — UK GDPR and PECR notice
 - `/feed.xml` — RSS

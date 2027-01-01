@@ -309,6 +309,11 @@ select:focus {
   background: var(--clay-deep);
 }
 
+a.button,
+a.button:hover {
+  color: #fff;
+}
+
 .button:disabled {
   cursor: wait;
   opacity: 0.72;
@@ -688,10 +693,148 @@ select:focus {
   color: var(--ink);
 }
 
-.directory-filters {
+.directory-filters,
+.apprenticeship-filters {
   display: grid;
   gap: 0.9rem;
   margin-bottom: 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.35rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.badge-live {
+  margin-left: 0;
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+
+.badge-soon {
+  background: var(--sun);
+  color: var(--clay-deep);
+}
+
+.badge-closed {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.vacancy-note {
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.8rem;
+  background: var(--leaf-soft);
+}
+
+.employer-card .badge-live {
+  margin-right: 0.25rem;
+}
+
+.quiz-panel,
+.quiz-results,
+.quiz-area {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  box-shadow: var(--shadow);
+}
+
+.quiz-panel,
+.quiz-results {
+  padding: 1.25rem 1.2rem 1.15rem;
+}
+
+.quiz-area {
+  margin-top: 1rem;
+  padding: 1.1rem 1.1rem 1rem;
+}
+
+.quiz-area h3,
+.quiz-results h2 {
+  margin: 0 0 0.45rem;
+}
+
+.quiz-sections {
+  margin: 0.8rem 0 1.1rem;
+  padding-left: 1.2rem;
+}
+
+.quiz-progress {
+  height: 0.45rem;
+  margin: 0.4rem 0 1rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.quiz-progress span {
+  display: block;
+  height: 100%;
+  background: var(--clay);
+}
+
+.quiz-panel fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz-panel legend {
+  margin-bottom: 0.7rem;
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 560;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.7rem;
+  align-items: start;
+  min-height: 48px;
+  padding: 0.75rem 0.85rem;
+  border: 1.5px solid #cbbba3;
+  border-radius: 0.9rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.quiz-option.is-selected {
+  border-color: var(--clay);
+  background: var(--sun);
+}
+
+.quiz-option input {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin-top: 0.2rem;
+  accent-color: var(--clay);
+}
+
+.quiz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.quiz-actions .button-inline {
+  text-decoration: none;
 }
 
 .directory-list,
@@ -837,6 +980,11 @@ select:focus {
 
   .directory-filters {
     grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.8fr);
+    align-items: end;
+  }
+
+  .apprenticeship-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: end;
   }
 

@@ -40,7 +40,9 @@ export default function GroupsPage() {
         </p>
         <p>
           Businesses seen posting in these groups are listed in the <Link href="/directory">local directory</Link>.
-          Community and civic posters are named below rather than as commercial listings.
+          Community and civic posters are named below rather than as commercial listings. For apprenticeships and work
+          experience, see the <Link href="/apprenticeships">local list</Link> or take the{" "}
+          <Link href="/careers-quiz">careers quiz</Link>.
         </p>
       </header>
 
